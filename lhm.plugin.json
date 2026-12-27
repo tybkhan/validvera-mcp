@@ -1,1 +1,82 @@
-{"author":"ValidVera","description":"Find and verify work emails. Pay only for valid results; credits never expire.","homepage":"https://validvera.com/mcp-server","identifier":"validvera","name":"ValidVera","version":"1.0.0"}
+{
+  "author": "ValidVera",
+  "description": "Find and verify work emails. Pay only for valid results; credits never expire.",
+  "homepage": "https://validvera.com/?utm_source=lobehub&utm_medium=directory",
+  "identifier": "validvera",
+  "name": "ValidVera",
+  "version": "1.0.0",
+  "category": "business",
+  "cloudEndpoint": "https://validvera.com/mcp",
+  "tools": [
+    {
+      "name": "verify_email",
+      "title": "Verify email",
+      "description": "Verify an email address. Returns status (valid/invalid/catch_all/disposable/unknown), score and safe_to_send. Only a valid result consumes 1 credit; repeat checks within 30 days are free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address to verify"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "find_email",
+      "title": "Find work email",
+      "description": "Find a person's work email from their name and company domain. Only a confirmed valid find consumes 1 credit; misses and catch-all domains are free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string",
+            "description": "Alternative to first/last name"
+          },
+          "domain": {
+            "type": "string",
+            "description": "Company domain, e.g. acme.com"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "credits_balance",
+      "title": "Check credit balance",
+      "description": "Check remaining ValidVera credits. Credits never expire.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "resources": [],
+  "prompts": []
+}
