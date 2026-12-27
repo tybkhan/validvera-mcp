@@ -4,7 +4,7 @@
   "homepage": "https://validvera.com/?utm_source=lobehub&utm_medium=directory",
   "identifier": "validvera",
   "name": "ValidVera",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "business",
   "cloudEndpoint": "https://validvera.com/mcp",
   "tools": [
@@ -101,7 +101,27 @@
         "url": "https://validvera.com/mcp",
         "setupSteps": [
           "Add remote MCP server https://validvera.com/mcp",
-          "Log in with OAuth, or create a free API key at validvera.com and send Authorization Bearer header",
+          "Log in with OAuth, or create a free API key at validvera.com",
+          "Test with credits_balance tool"
+        ]
+      }
+    },
+    {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:tybkhan/validvera-mcp"
+      ],
+      "installationDetails": {
+        "packageName": "validvera-mcp",
+        "runCommandExample": "npx -y github:tybkhan/validvera-mcp",
+        "env": {
+          "VALIDVERA_API_KEY": "{{VALIDVERA_API_KEY}}"
+        },
+        "setupSteps": [
+          "Get a free API key at https://validvera.com (25 credits, no card)",
+          "Add the stdio server with VALIDVERA_API_KEY in env",
           "Test with credits_balance tool"
         ]
       }

@@ -58,6 +58,23 @@ Claude Code:
 claude mcp add --transport http validvera https://validvera.com/mcp --header "Authorization: Bearer vv_live_YOUR_KEY"
 ```
 
+
+## Install (local stdio)
+
+```json
+{
+  "mcpServers": {
+    "validvera": {
+      "command": "npx",
+      "args": ["-y", "github:tybkhan/validvera-mcp"],
+      "env": { "VALIDVERA_API_KEY": "your-key-from-validvera.com" }
+    }
+  }
+}
+```
+
+Get a free API key (25 credits, no card) at https://validvera.com, then test with the `credits_balance` tool.
+
 ## Pricing (honest)
 
 - Free: 25 credits, no card required
@@ -71,6 +88,6 @@ within 30 days is free.
 
 ## About this repository
 
-This repository contains documentation and client configuration only. The ValidVera service
+This repository contains a small open-source stdio client plus documentation and client configuration. The ValidVera service
 itself is a hosted SaaS at https://validvera.com; no product code lives here. The docs/config
 in this repo are MIT licensed (see LICENSE) — that does not open-source the ValidVera service.
