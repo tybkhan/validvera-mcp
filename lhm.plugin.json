@@ -78,5 +78,33 @@
     }
   ],
   "resources": [],
-  "prompts": []
+  "prompts": [],
+  "tags": [
+    "email-verification",
+    "email-finder",
+    "cold-email",
+    "deliverability",
+    "mcp"
+  ],
+  "icon": "https://validvera.com/icon-192.png",
+  "authorUrl": "https://github.com/tybkhan",
+  "deploymentOptions": [
+    {
+      "type": "http",
+      "url": "https://validvera.com/mcp",
+      "oauth": {
+        "type": "public",
+        "dynamicClientRegistration": true,
+        "pkce": "S256"
+      },
+      "installationDetails": {
+        "url": "https://validvera.com/mcp",
+        "setupSteps": [
+          "Add remote MCP server https://validvera.com/mcp",
+          "Log in with OAuth, or create a free API key at validvera.com and send Authorization Bearer header",
+          "Test with credits_balance tool"
+        ]
+      }
+    }
+  ]
 }
